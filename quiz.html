@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VTU 1BCS305 - Stack &amp; Queue Question Paper &amp; Interactive Quiz</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --easy-bg: #dcfce7;
+    --easy-text: #166534;
+    --med-bg: #fef3c7;
+    --med-text: #92400e;
+    --hard-bg: #fee2e2;
+    --hard-text: #991b1b;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    padding: 32px 40px;
+  }
+
+  /* VTU Header */
+  .vtu-header {
+    border: 2px solid #0f172a;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    background: #ffffff;
+  }
+
+  .vtu-title {
+    text-align: center;
+    font-size: 19px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+    color: #0f172a;
+  }
+
+  .vtu-subtitle {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin: 4px 0 12px 0;
+  }
+
+  .meta-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  .meta-grid td {
+    border: 1px solid #0f172a;
+    padding: 6px 10px;
+  }
+
+  /* Mode Switcher Tabs */
+  .tab-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .tab-buttons {
+    display: flex;
+    gap: 10px;
+  }
+
+  .tab-btn {
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 2px solid var(--primary);
+    border-radius: 6px;
+    cursor: pointer;
+    background: #ffffff;
+    color: var(--primary);
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .tab-btn:hover:not(.active) {
+    background: var(--primary-light);
+  }
+
+  .print-btn {
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+  }
+
+  .print-btn:hover {
+    background: #e2e8f0;
+  }
+
+  .view-section {
+    display: none;
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .badge-easy { background: var(--easy-bg); color: var(--easy-text); }
+  .badge-medium { background: var(--med-bg); color: var(--med-text); }
+  .badge-hard { background: var(--hard-bg); color: var(--hard-text); }
+  .badge-topic { background: #e0e7ff; color: #3730a3; }
+  .badge-marks { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+
+  /* Question Paper Styling */
+  .qp-module-header {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 15px;
+    margin: 24px 0 14px 0;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .qp-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    background: #ffffff;
+  }
+
+  .qp-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .qp-q-text {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 8px;
+  }
+
+  .scheme-toggle {
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid #99f6e4;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .scheme-box {
+    display: none;
+    margin-top: 10px;
+    background: #f8fafc;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    font-size: 13.5px;
+    border-radius: 0 5px 5px 0;
+  }
+
+  .scheme-box.open {
+    display: block;
+  }
+
+  /* Interactive Quiz Styling */
+  .quiz-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    border-radius: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .filter-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .score-pill {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #bfdbfe;
+  }
+
+  .quiz-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    transition: border-color 0.2s;
+  }
+
+  .quiz-card.answered-correct {
+    border-color: #16a34a;
+    background: #f0fdf4;
+  }
+
+  .quiz-card.answered-wrong {
+    border-color: #dc2626;
+    background: #fef2f2;
+  }
+
+  .quiz-q-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 10px 0 12px 0;
+    color: #0f172a;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option-btn {
+    text-align: left;
+    padding: 10px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .option-btn.correct {
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #14532d;
+    font-weight: 700;
+  }
+
+  .option-btn.wrong {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #7f1d1d;
+    font-weight: 700;
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .explanation-box {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #ffffff;
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+    font-size: 13.5px;
+    color: #334155;
+  }
+
+  .explanation-box.show {
+    display: block;
+  }
+
+  .quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 2px solid var(--border);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .action-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-submit {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-reset {
+    background: #475569;
+    color: #ffffff;
+  }
+
+  .result-banner {
+    display: none;
+    margin-top: 20px;
+    padding: 18px 22px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    border: 2px solid var(--primary);
+    text-align: center;
+  }
+
+  .result-banner.show {
+    display: block;
+  }
+
+  pre, code {
+    font-family: "Consolas", "Courier New", monospace;
+    background: #f1f5f9;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  pre {
+    padding: 10px 12px;
+    overflow-x: auto;
+    border: 1px solid #cbd5e1;
+  }
+
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+    .tab-bar, .scheme-toggle, .quiz-controls, .quiz-footer { display: none !important; }
+    #question-paper-view { display: block !important; }
+    #quiz-view { display: none !important; }
+    .scheme-box { display: block !important; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- VTU HEADER -->
+  <div class="vtu-header">
+    <h1 class="vtu-title">Visvesvaraya Technological University, Belagavi</h1>
+    <div class="vtu-subtitle">VTU Scheme Examination Question Paper &amp; Interactive Assessment</div>
+    <table class="meta-grid">
+      <tr>
+        <td><strong>Course Name:</strong> Data Structures and Algorithms</td>
+        <td><strong>Subject Code:</strong> 1BCS305</td>
+      </tr>
+      <tr>
+        <td><strong>Modules Covered:</strong> Stack &amp; Queue (10 Questions)</td>
+        <td><strong>Difficulty Mix:</strong> Easy (3) | Medium (4) | Hard (3)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <div class="tab-bar">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab('quiz-view', this)">Interactive Quiz (10 MCQs)</button>
+      <button class="tab-btn" onclick="switchTab('question-paper-view', this)">VTU Descriptive Question Paper &amp; Scheme</button>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <!-- ==================== VIEW 1: INTERACTIVE QUIZ ==================== -->
+  <div id="quiz-view" class="view-section active">
+    <div class="quiz-controls">
+      <div class="filter-group">
+        <button class="filter-btn active" onclick="filterQuiz('all', this)">All (10)</button>
+        <button class="filter-btn" onclick="filterQuiz('Easy', this)">Easy (3)</button>
+        <button class="filter-btn" onclick="filterQuiz('Medium', this)">Medium (4)</button>
+        <button class="filter-btn" onclick="filterQuiz('Hard', this)">Hard (3)</button>
+      </div>
+      <div class="score-pill" id="live-score">Score: 0 / 10 | Answered: 0 / 10</div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="quiz-footer">
+      <button class="action-btn btn-reset" onclick="resetQuiz()">Reset Quiz</button>
+      <button class="action-btn btn-submit" onclick="finishQuiz()">View Final Summary</button>
+    </div>
+
+    <div class="result-banner" id="result-banner"></div>
+  </div>
+
+  <!-- ==================== VIEW 2: VTU DESCRIPTIVE QUESTION PAPER ==================== -->
+  <div id="question-paper-view" class="view-section">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <span style="font-size:13.5px; color:#475569;"><strong>Instructions:</strong> 10 VTU-pattern questions (Easy, Medium, Hard) with Scheme of Evaluation.</span>
+      <button class="scheme-toggle" onclick="toggleAllSchemes()">Show / Hide All Evaluation Keys</button>
+    </div>
+
+    <div class="qp-module-header">
+      <span>PART A: STACK (Questions 1 – 5)</span>
+      <span>25 Marks</span>
+    </div>
+
+    <div id="qp-stack-container"></div>
+
+    <div class="qp-module-header">
+      <span>PART B: QUEUE (Questions 6 – 10)</span>
+      <span>25 Marks</span>
+    </div>
+
+    <div id="qp-queue-container"></div>
+  </div>
+</div>
+
+<script>
+  const questionsData = [
+    // EASY (3 Questions)
+    {
+      id: 1,
+      topic: "Stack",
+      difficulty: "Easy",
+      marks: 4,
+      quizQuestion: "Which principle does a Stack data structure follow when inserting and removing elements?",
+      options: [
+        "FIFO (First-In, First-Out)",
+        "LIFO (Last-In, First-Out)",
+        "LILO (Last-In, Last-Out)",
+        "Priority-based Random Access"
+      ],
+      correctIndex: 1,
+      explanation: "A Stack follows LIFO (Last-In, First-Out): the most recently pushed element at 'top' is always the first one popped.",
+      descriptiveQuestion: "Define a Stack and explain its LIFO principle. State the conditions for Stack Overflow and Stack Underflow in an array implementation of size MAX.",
+      schemeOfEvaluation: "<strong>Definition &amp; LIFO (2 Marks):</strong> Linear data structure where insertions (push) and deletions (pop) occur strictly at one end called <code>top</code>; last inserted element is removed first.<br><strong>Overflow &amp; Underflow (2 Marks):</strong> Overflow occurs when <code>top == MAX - 1</code> during push; Underflow occurs when <code>top == -1</code> during pop."
+    },
+    {
+      id: 2,
+      topic: "Queue",
+      difficulty: "Easy",
+      marks: 4,
+      quizQuestion: "In a standard linear Queue implemented using an array, at which ends do insertion (enqueue) and deletion (dequeue) take place respectively?",
+      options: [
+        "Both at front",
+        "Both at rear",
+        "Insertion at rear, deletion at front",
+        "Insertion at front, deletion at rear"
+      ],
+      correctIndex: 2,
+      explanation: "In a standard FIFO Queue, new elements enter at the rear end and existing elements leave from the front end.",
+      descriptiveQuestion: "Define a Queue. Differentiate between a Stack and a Queue across four parameters: operational principle, active ends, pointers used, and primary applications.",
+      schemeOfEvaluation: "<strong>Definition (1 Mark):</strong> Linear FIFO data structure where insertion happens at <code>rear</code> and deletion at <code>front</code>.<br><strong>Comparison (3 Marks — 0.75M each):</strong> (1) LIFO vs FIFO; (2) 1 end (<code>top</code>) vs 2 ends (<code>front, rear</code>); (3) 1 pointer vs 2 pointers; (4) Recursion/parsing vs CPU scheduling/BFS."
+    },
+    {
+      id: 3,
+      topic: "Queue",
+      difficulty: "Easy",
+      marks: 4,
+      quizQuestion: "What is the time complexity of enqueue() and dequeue() operations in a linked-list-based Queue that maintains both front and rear pointers?",
+      options: [
+        "O(1) for enqueue, O(n) for dequeue",
+        "O(n) for enqueue, O(1) for dequeue",
+        "O(1) for both enqueue and dequeue",
+        "O(log n) for both enqueue and dequeue"
+      ],
+      correctIndex: 2,
+      explanation: "Maintaining both front and rear pointers allows direct insertion at rear->next and direct removal from front in O(1) constant time.",
+      descriptiveQuestion: "Write C functions to implement enqueue() and dequeue() operations for a linear queue using a singly linked list with front and rear pointers.",
+      schemeOfEvaluation: "<strong>enqueue() (2 Marks):</strong> Allocate node via <code>malloc()</code>; if <code>rear == NULL</code> set <code>front = rear = newNode</code>; else <code>rear-&gt;next = newNode; rear = newNode;</code>.<br><strong>dequeue() (2 Marks):</strong> Check <code>front == NULL</code> (Underflow); advance <code>front = front-&gt;next</code>; if <code>front == NULL</code> reset <code>rear = NULL</code>; <code>free(temp)</code>."
+    },
+
+    // MEDIUM (4 Questions)
+    {
+      id: 4,
+      topic: "Stack",
+      difficulty: "Medium",
+      marks: 5,
+      quizQuestion: "What is the postfix equivalent of the infix expression: (A + B) * (C - D / E) ^ F ?",
+      options: [
+        "A B + C D E / - F ^ *",
+        "A B + C D - E / F ^ *",
+        "A B C + D E / - * F ^",
+        "A B + C D / E - F * ^"
+      ],
+      correctIndex: 0,
+      explanation: "(A + B) -> A B +; (C - D / E) -> C D E / -; raising to ^ F -> C D E / - F ^; multiplying both -> A B + C D E / - F ^ *.",
+      descriptiveQuestion: "Write an algorithm to convert an infix expression to postfix using a stack and trace it step-by-step for: (A + B) * (C - D / E) ^ F.",
+      schemeOfEvaluation: "<strong>Algorithm (2.5 Marks):</strong> Scan left-to-right; output operands; push <code>(</code>; pop until <code>(</code> on <code>)</code>; pop operators with &ge; precedence (strictly &gt; for right-associative <code>^</code>) before pushing.<br><strong>Trace &amp; Output (2.5 Marks):</strong> Correct stack states yielding <code>A B + C D E / - F ^ *</code>."
+    },
+    {
+      id: 5,
+      topic: "Stack",
+      difficulty: "Medium",
+      marks: 5,
+      quizQuestion: "Evaluate the postfix expression: 6 2 3 + - 3 8 2 / + * 2 ^ 3 +",
+      options: [
+        "49",
+        "52",
+        "17",
+        "28"
+      ],
+      correctIndex: 1,
+      explanation: "2+3=5 -> 6-5=1; 8/2=4 -> 3+4=7; 1*7=7; 7^2=49; 49+3=52.",
+      descriptiveQuestion: "Write a C function/algorithm to evaluate a valid postfix expression using a stack. Trace the stack contents for: 6 2 3 + - 3 8 2 / + * 2 ^ 3 +.",
+      schemeOfEvaluation: "<strong>Algorithm (2.5 Marks):</strong> Push operands; on operator pop <code>op2</code> then <code>op1</code>, compute <code>op1 op op2</code> and push back.<br><strong>Step-by-Step Trace (2.5 Marks):</strong> Intermediate results <code>5, 1, 4, 7, 7, 49</code> leading to final result <strong>52</strong>."
+    },
+    {
+      id: 6,
+      topic: "Queue",
+      difficulty: "Medium",
+      marks: 5,
+      quizQuestion: "In an array-based Circular Queue of size MAX, which condition accurately detects that the queue is FULL?",
+      options: [
+        "rear == MAX - 1",
+        "front == rear",
+        "(rear + 1) % MAX == front",
+        "(front + 1) % MAX == rear"
+      ],
+      correctIndex: 2,
+      explanation: "In a circular queue, wrapping rear around via modulo arithmetic meets front when (rear + 1) % MAX == front, indicating zero free slots.",
+      descriptiveQuestion: "Explain the limitation of a simple linear array queue. How does a Circular Queue resolve it? Write C functions for insertCQ() and deleteCQ().",
+      schemeOfEvaluation: "<strong>Limitation &amp; Resolution (2 Marks):</strong> False overflow when <code>rear == MAX - 1</code> despite empty front slots; resolved via modulo wrap-around <code>(index + 1) % MAX</code>.<br><strong>C Functions (3 Marks):</strong> 1.5M for <code>insertCQ()</code> checking <code>(rear + 1) % MAX == front</code>; 1.5M for <code>deleteCQ()</code> resetting <code>front = rear = -1</code> on last element."
+    },
+    {
+      id: 7,
+      topic: "Queue",
+      difficulty: "Medium",
+      marks: 5,
+      quizQuestion: "How does an Input-Restricted Deque differ from an Output-Restricted Deque?",
+      options: [
+        "Input-Restricted allows insertion at both ends; Output-Restricted allows deletion at both ends",
+        "Input-Restricted allows insertion at one end and deletion at both ends; Output-Restricted allows deletion at one end and insertion at both ends",
+        "Input-Restricted uses LIFO; Output-Restricted uses Priority order",
+        "Both allow insertion and deletion only at the rear end"
+      ],
+      correctIndex: 1,
+      explanation: "Input-Restricted Deque restricts insertions to a single end (while allowing deletions at both ends), whereas Output-Restricted Deque restricts deletions to a single end.",
+      descriptiveQuestion: "Define a Double-Ended Queue (Deque) and Priority Queue. Distinguish between Input-Restricted Deque and Output-Restricted Deque with examples.",
+      schemeOfEvaluation: "<strong>Definitions (2.5 Marks):</strong> Deque allows insertion/deletion at both ends; Priority Queue dequeues elements based on assigned priority key.<br><strong>Deque Types (2.5 Marks):</strong> Input-restricted (insert at 1 end, delete at both) vs Output-restricted (delete at 1 end, insert at both)."
+    },
+
+    // HARD (3 Questions)
+    {
+      id: 8,
+      topic: "Stack",
+      difficulty: "Hard",
+      marks: 6,
+      quizQuestion: "When implementing two stacks efficiently in a single 1D array of size N (Stack 1 growing from index 0 rightward, Stack 2 growing from index N-1 leftward), what is the exact overflow condition?",
+      options: [
+        "top1 == N/2 || top2 == N/2",
+        "top1 + 1 == top2",
+        "top1 == top2 + 1",
+        "top1 - top2 == 1"
+      ],
+      correctIndex: 1,
+      explanation: "Stack 1 increments top1 and Stack 2 decrements top2. All N array slots are occupied when top1 is immediately adjacent to top2 (top1 + 1 == top2).",
+      descriptiveQuestion: "Design a space-efficient algorithm to implement two stacks inside a single array of size N without fixed partitioning. Write complete C functions for push1(), push2(), pop1(), and pop2().",
+      schemeOfEvaluation: "<strong>Design &amp; Overflow Logic (2 Marks):</strong> <code>top1 = -1</code> (grows right) and <code>top2 = N</code> (grows left); overflow only when <code>top1 + 1 == top2</code>.<br><strong>C Functions (4 Marks — 1M each):</strong> Accurate boundary checks (<code>top1 == -1</code> and <code>top2 == N</code> for underflow) and pointer updates."
+    },
+    {
+      id: 9,
+      topic: "Stack",
+      difficulty: "Hard",
+      marks: 6,
+      quizQuestion: "Which of the following output permutations CANNOT be obtained from an input sequence 1, 2, 3, 4 using a single Stack (with arbitrary valid sequences of push and pop operations)?",
+      options: [
+        "2, 4, 3, 1",
+        "3, 2, 4, 1",
+        "4, 2, 3, 1",
+        "1, 4, 3, 2"
+      ],
+      correctIndex: 2,
+      explanation: "To output 4 first, 1, 2, and 3 must all be pushed onto the stack in order (3 is on top of 2). Thus, 3 must be popped before 2, making '4, 2, 3, 1' impossible.",
+      descriptiveQuestion: "Write a recursive C function to solve the Tower of Hanoi problem for n disks. Trace all recursive calls and disk movements for n = 3 disks, and state the total number of moves for n disks.",
+      schemeOfEvaluation: "<strong>Recursive Function (2.5 Marks):</strong> Base case <code>n == 1</code>; recursive calls <code>toh(n-1, src, dest, aux)</code>, move disk <code>n</code>, <code>toh(n-1, aux, src, dest)</code>.<br><strong>Trace &amp; Complexity (3.5 Marks):</strong> All 7 moves for <code>n = 3</code> listed accurately + formula <code>2^n - 1</code> moves."
+    },
+    {
+      id: 10,
+      topic: "Queue",
+      difficulty: "Hard",
+      marks: 6,
+      quizQuestion: "A Circular Queue of size 5 (indices 0..4, initially front = -1, rear = -1) undergoes: Insert(10, 20, 30, 40), Delete twice, Insert(50, 60), Delete once, Insert(70). What are the final values of (front, rear) and the element at index 1?",
+      options: [
+        "front = 3, rear = 1, arr[1] = 70",
+        "front = 2, rear = 1, arr[1] = 60",
+        "front = 3, rear = 0, arr[1] = 20",
+        "front = 1, rear = 3, arr[1] = 70"
+      ],
+      correctIndex: 0,
+      explanation: "After Insert(10..40): f=0,r=3. Delete twice: f=2,r=3 (30,40 remain). Insert(50,60): 50 at idx 4, 60 wraps to idx 0 -> f=2,r=0. Delete once (30): f=3,r=0. Insert(70): 70 at idx 1 -> f=3, r=1, arr[1]=70.",
+      descriptiveQuestion: "Trace a Circular Queue of size 5 (indices 0 to 4) step-by-step for: (1) Insert 10, 20, 30, 40; (2) Delete twice; (3) Insert 50, 60; (4) Delete once; (5) Insert 70. Also explain how a Queue can be implemented using two Stacks.",
+      schemeOfEvaluation: "<strong>Circular Queue Trace (3.5 Marks):</strong> Exact array state and <code>(front, rear)</code> after each of the 5 steps ending at <code>[60, 70, _, 40, 50]</code> with <code>front = 3, rear = 1</code>.<br><strong>Queue using Two Stacks (2.5 Marks):</strong> Enqueue pushes to <code>S1</code>; Dequeue pops from <code>S2</code> (if <code>S2</code> is empty, transfer all elements from <code>S1</code> to <code>S2</code>)."
+    }
+  ];
+
+  let userAnswers = {};
+  let currentFilter = 'all';
+
+  function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = '';
+
+    const filtered = currentFilter === 'all'
+      ? questionsData
+      : questionsData.filter(q => q.difficulty === currentFilter);
+
+    filtered.forEach((q) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-card';
+      card.id = `q-card-${q.id}`;
+
+      const answeredIdx = userAnswers[q.id];
+      if (answeredIdx !== undefined) {
+        card.classList.add(answeredIdx === q.correctIndex ? 'answered-correct' : 'answered-wrong');
+      }
+
+      const diffClass = q.difficulty === 'Easy' ? 'badge-easy' : (q.difficulty === 'Medium' ? 'badge-medium' : 'badge-hard');
+
+      let optionsHtml = '';
+      q.options.forEach((opt, idx) => {
+        let btnClass = 'option-btn';
+        let disabledAttr = '';
+        if (answeredIdx !== undefined) {
+          disabledAttr = 'disabled';
+          if (idx === q.correctIndex) btnClass += ' correct';
+          else if (idx === answeredIdx) btnClass += ' wrong';
+        }
+        const letter = String.fromCharCode(65 + idx);
+        optionsHtml += `
+          <button class="${btnClass}" ${disabledAttr} onclick="selectOption(${q.id}, ${idx})">
+            <strong>${letter}.</strong> <span>${opt}</span>
+          </button>
+        `;
+      });
+
+      const showExp = answeredIdx !== undefined ? 'show' : '';
+
+      card.innerHTML = `
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="badge badge-topic">${q.topic}</span>
+          <span class="badge ${diffClass}">${q.difficulty}</span>
+          <span class="badge badge-marks">Q.${q.id}</span>
+        </div>
+        <div class="quiz-q-title">${q.id}. ${q.quizQuestion}</div>
+        <div class="options-list">${optionsHtml}</div>
+        <div class="explanation-box ${showExp}" id="exp-${q.id}">
+          <strong>Explanation:</strong> ${q.explanation}
+        </div>
+      `;
+
+      container.appendChild(card);
+    });
+
+    updateScoreDisplay();
+  }
+
+  function selectOption(qId, optionIdx) {
+    if (userAnswers[qId] !== undefined) return;
+    userAnswers[qId] = optionIdx;
+    renderQuiz();
+  }
+
+  function updateScoreDisplay() {
+    const answeredCount = Object.keys(userAnswers).length;
+    let score = 0;
+    questionsData.forEach(q => {
+      if (userAnswers[q.id] === q.correctIndex) score++;
+    });
+    document.getElementById('live-score').textContent = `Score: ${score} / ${questionsData.length} | Answered: ${answeredCount} / ${questionsData.length}`;
+  }
+
+  function filterQuiz(difficulty, btn) {
+    currentFilter = difficulty;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderQuiz();
+  }
+
+  function resetQuiz() {
+    userAnswers = {};
+    document.getElementById('result-banner').classList.remove('show');
+    renderQuiz();
+  }
+
+  function finishQuiz() {
+    let score = 0;
+    let easyScore = 0, medScore = 0, hardScore = 0;
+    questionsData.forEach(q => {
+      if (userAnswers[q.id] === q.correctIndex) {
+        score++;
+        if (q.difficulty === 'Easy') easyScore++;
+        if (q.difficulty === 'Medium') medScore++;
+        if (q.difficulty === 'Hard') hardScore++;
+      }
+    });
+    const answered = Object.keys(userAnswers).length;
+    const banner = document.getElementById('result-banner');
+    banner.innerHTML = `
+      <h3 style="margin:0 0 8px 0; color:#1e3a8a;">Quiz Performance Summary (1BCS305 - Stack &amp; Queue)</h3>
+      <p style="margin:4px 0; font-size:16px;"><strong>Total Score: ${score} / 10</strong> (${score * 10}%) &nbsp;|&nbsp; Attempted: ${answered} / 10</p>
+      <p style="margin:6px 0 0 0; font-size:13.5px; color:#334155;">
+        Easy: <strong>${easyScore}/3</strong> &nbsp;&bull;&nbsp;
+        Medium: <strong>${medScore}/4</strong> &nbsp;&bull;&nbsp;
+        Hard: <strong>${hardScore}/3</strong>
+      </p>
+    `;
+    banner.classList.add('show');
+    banner.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function renderDescriptivePaper() {
+    const stackContainer = document.getElementById('qp-stack-container');
+    const queueContainer = document.getElementById('qp-queue-container');
+
+    questionsData.forEach(q => {
+      const diffClass = q.difficulty === 'Easy' ? 'badge-easy' : (q.difficulty === 'Medium' ? 'badge-medium' : 'badge-hard');
+      const item = document.createElement('div');
+      item.className = 'qp-item';
+      item.innerHTML = `
+        <div class="qp-item-header">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <strong>Q.${q.id}</strong>
+            <span class="badge ${diffClass}">${q.difficulty}</span>
+          </div>
+          <span class="badge badge-marks">[0${q.marks} Marks]</span>
+        </div>
+        <div class="qp-q-text">${q.descriptiveQuestion}</div>
+        <button class="scheme-toggle" onclick="toggleScheme(${q.id})">Show / Hide Scheme of Evaluation</button>
+        <div class="scheme-box" id="scheme-${q.id}">
+          <div style="font-weight:700; color:#0f766e; margin-bottom:4px; font-size:12px; text-transform:uppercase;">Scheme of Evaluation &amp; Answer Key</div>
+          ${q.schemeOfEvaluation}
+        </div>
+      `;
+      if (q.topic === 'Stack') stackContainer.appendChild(item);
+      else queueContainer.appendChild(item);
+    });
+  }
+
+  function toggleScheme(id) {
+    document.getElementById(`scheme-${id}`).classList.toggle('open');
+  }
+
+  let allSchemesOpen = false;
+  function toggleAllSchemes() {
+    allSchemesOpen = !allSchemesOpen;
+    document.querySelectorAll('.scheme-box').forEach(box => {
+      if (allSchemesOpen) box.classList.add('open');
+      else box.classList.remove('open');
+    });
+  }
+
+  function switchTab(viewId, btn) {
+    document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(viewId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Initialize
+  renderQuiz();
+  renderDescriptivePaper();
+</script>
+</body>
+</html>
